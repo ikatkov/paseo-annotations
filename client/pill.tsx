@@ -315,7 +315,7 @@ function isHovered(state: PressableStateCallbackType): boolean {
   return "hovered" in state && state.hovered === true;
 }
 
-/** The Tasks and Subagents panel geometry, inside the plugin popover's 12px padding. */
+/** The Tasks and Subagents panel geometry on the host's raw popover canvas. */
 function createStyles(theme: Theme) {
   const { colors } = theme;
   const row = {
@@ -329,9 +329,9 @@ function createStyles(theme: Theme) {
     borderRadius: 6,
   };
   return {
-    // The host pads popover content by 12px; panels sit 4px from the surface.
-    panel: { marginHorizontal: -12, marginVertical: -8 },
-    list: { flexGrow: 0 },
+    // Popovers give a raw bounded canvas with no outer padding; panels sit 4px from top/bottom.
+    panel: { flexShrink: 1, minHeight: 0, paddingVertical: 4 },
+    list: { flexGrow: 0, flexShrink: 1, minHeight: 0 },
     row,
     rowActive: { ...row, backgroundColor: colors.surface2 },
     disabled: { opacity: 0.5 },
@@ -340,6 +340,7 @@ function createStyles(theme: Theme) {
     footer: {
       flexDirection: "row" as const,
       justifyContent: "flex-end" as const,
+      flexShrink: 0,
       gap: 8,
       paddingHorizontal: 12,
       paddingVertical: 4,
